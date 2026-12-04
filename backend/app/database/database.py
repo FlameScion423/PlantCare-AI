@@ -1,8 +1,13 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
 
+
 # SQLite database location
-SQLALCHEMY_DATABASE_URL = "sqlite:///./plantcare.db"
+import os
+SQLALCHEMY_DATABASE_URL = os.getenv(
+    "DATABASE_URL",
+    "sqlite:///./plantcare.db"
+)
 
 # Create database engine
 engine = create_engine(

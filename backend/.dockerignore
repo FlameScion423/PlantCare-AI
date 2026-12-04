@@ -1,0 +1,13 @@
+.venv
+venv
+__pycache__
+**/__pycache__
+*.pyc
+*.db
+*.sqlite
+*.sqlite3
+dataset_source
+dataset
+datasets
+results
+.git

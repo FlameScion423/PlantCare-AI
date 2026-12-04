@@ -16,7 +16,8 @@ Base.metadata.create_all(bind=engine)
 app = FastAPI(
     title="PlantCare AI API",
     description="AI-powered plant disease detection system",
-    version="1.0.0"
+    version="1.0.0",
+    telemetry={"logs": False}
 )
 
 #allow react frontend to communicate with the api

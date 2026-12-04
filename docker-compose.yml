@@ -1,0 +1,31 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: plantcare-backend:v1
+    container_name: plantcare-backend
+    ports:
+      - "8001:8000"
+    environment:
+      DATABASE_URL: sqlite:////data/plantcare.db
+    volumes:
+      - plantcare-data:/data
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: plantcare-frontend:v1
+    container_name: plantcare-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  plantcare-data:
+    external: true
+    name: plantcare-data
